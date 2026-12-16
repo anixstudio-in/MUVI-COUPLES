@@ -1,105 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#120d20">
-<title>MUVI COUPLES — Watch Together</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1a">
+<title>MUVI COUPLES — Together, Anywhere</title>
 <style>
-:root{--bg:#100b1b;--panel:#1b1429;--panel2:#241a35;--pink:#f08ab8;--lav:#b9a0ff;--text:#f8f2ff;--muted:#b8abc9;--line:#382a4d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#382047 0,transparent 38%),linear-gradient(135deg,#100b1b,#171025 60%,#21132a);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}button{border:0;cursor:pointer;color:#211327;background:linear-gradient(100deg,var(--pink),#c7a4ff);padding:11px 16px;border-radius:12px;font-weight:750}button.secondary{background:#302440;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#100b1bd9;backdrop-filter:blur(14px);z-index:5}
-.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--pink)}.tag{color:var(--muted);font-size:12px}
-main{max-width:1200px;margin:auto;padding:34px 18px 70px}.hero{text-align:center;margin:24px auto 30px;max-width:720px}.eyebrow{color:var(--pink);letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:10px 0;background:linear-gradient(90deg,#fff,var(--pink),var(--lav));color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0 auto 20px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:18px}.card{background:#1a1428eF;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 55px #0003}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{background:#100c19;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-width:0;flex:1;outline:none}.field:focus{border-color:var(--pink)}.roombar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.roombar .field{max-width:210px}.video{width:100%;aspect-ratio:16/9;background:#09070e;border-radius:15px;overflow:hidden;display:grid;place-items:center;color:var(--muted);border:1px solid #ffffff10}.video iframe{width:100%;height:100%;border:0}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cam{position:relative;aspect-ratio:16/9;background:#0b0812;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:13px}.cam video{width:100%;height:100%;object-fit:cover}.cam label{position:absolute;left:9px;bottom:7px;background:#09070dbb;padding:3px 8px;border-radius:8px;font-size:11px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{flex:1;min-width:90px}.chatlog{height:250px;overflow:auto;background:#100c19;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.msg{margin:0 0 10px;overflow-wrap:anywhere}.msg b{color:var(--pink)}.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}.pill{display:inline-block;background:#302440;color:#e9dafa;padding:5px 9px;border-radius:20px;font-size:11px}.hidden{display:none!important}.section{margin-top:18px}.premium{border-color:#765b9d;background:linear-gradient(145deg,#241a36,#191325)}footer{text-align:center;color:#847895;font-size:12px;margin-top:30px}.note{font-size:12px;color:#b8abc9;margin-top:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2d2240;padding:10px 16px;border-radius:12px;z-index:10;display:none}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{margin-top:10px}header{padding:14px 16px}.video-grid{grid-template-columns:1fr 1fr}.roombar .field{max-width:none}}
-@media(max-width:420px){.video-grid{grid-template-columns:1fr}.card{padding:14px}.controls button{min-width:75px;padding:10px 8px}}
+:root{--bg:#100b1a;--surface:#1b1428;--surface2:#241b34;--line:#3a2b50;--text:#fbf6ff;--muted:#bcaecb;--pink:#f18bb9;--violet:#bba0ff;--good:#78d8a8;--warn:#ffd28a;--bad:#ff8b9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#4a2850 0,transparent 38%),radial-gradient(ellipse at 100% 35%,#2d2450 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(110deg,var(--pink),var(--violet));color:#21152d;font-weight:800;cursor:pointer}button.secondary{background:#302440;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,52px);background:#100b1ae8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}.logo{font-weight:950;letter-spacing:2px;font-size:19px}.logo span{color:var(--pink)}.sub{font-size:11px;color:var(--muted);letter-spacing:.5px}.topright{display:flex;gap:8px;align-items:center}.chip{border:1px solid var(--line);background:#241b34;padding:6px 10px;border-radius:30px;color:#e8dafa;font-size:11px}
+main{max-width:1240px;margin:auto;padding:24px 16px 60px}.hero{text-align:center;padding:24px 10px 28px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--pink);font-weight:900}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1.02;margin:10px 0;background:linear-gradient(90deg,#fff,var(--pink),var(--violet));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:12px auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,.8fr);gap:16px}.card{background:#1b1428ed;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 16px 50px #0003;min-width:0}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.field{background:#100c19;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);min-width:0;outline:none;width:100%}.field:focus{border-color:var(--pink)}.field::placeholder{color:#897c99}.roomtools{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:15px}.roommeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.roomstate{font-size:12px;color:var(--muted)}.status{font-size:12px;min-height:18px;color:var(--muted);margin-top:8px}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.status.warn{color:var(--warn)}
+.player{aspect-ratio:16/9;background:#08060d;border:1px solid #ffffff16;border-radius:15px;overflow:hidden;display:grid;place-items:center;color:var(--muted);position:relative}.player iframe{width:100%;height:100%;border:0}.placeholder{text-align:center;padding:20px}.placeholder .heart{font-size:38px;color:var(--pink)}.urlrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.controls button{flex:1;min-width:90px}.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.cam{aspect-ratio:16/9;background:#0a0710;border:1px solid var(--line);border-radius:13px;position:relative;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:12px}.cam video{width:100%;height:100%;object-fit:cover}.cam label{position:absolute;bottom:7px;left:8px;background:#08060dc9;padding:3px 8px;border-radius:8px}.chatlog{height:240px;overflow:auto;background:#100c19;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.chatmsg{padding:7px 9px;margin-bottom:7px;border-radius:10px;background:#20182e;overflow-wrap:anywhere}.chatmsg strong{color:var(--pink);font-size:12px;display:block}.chatmsg span{font-size:13px}.chatinput{display:grid;grid-template-columns:1fr auto;gap:8px}.section{margin-top:15px}.featurelist{padding-left:19px;color:var(--muted)}.featurelist li{margin:6px 0}.premium{background:linear-gradient(145deg,#2b1e3e,#1b1428);border-color:#70568e}.notice{padding:10px 12px;border:1px solid #59472d;background:#2a2119;color:#f8d9a8;border-radius:12px;font-size:12px;margin-top:12px}.notice.good{border-color:#315b47;background:#17271f;color:#a6e7c1}.divider{height:1px;background:var(--line);margin:14px 0}.pill{display:inline-block;background:#302440;border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:10px;color:#eadcff}.modalback{position:fixed;inset:0;background:#05030bd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#1b1428;border:1px solid var(--line);border-radius:18px;padding:20px}.modal h2{margin-top:0}.modal label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#302440;border:1px solid var(--line);padding:10px 15px;border-radius:12px;z-index:40;display:none;max-width:90%;text-align:center}footer{text-align:center;color:#82758f;font-size:11px;padding:25px 10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:520px){header{padding:12px}.topright .chip{display:none}.roomtools{grid-template-columns:1fr 1fr}.roomtools input{grid-column:1/-1}.videos{grid-template-columns:1fr 1fr}.card{padding:13px}.urlrow{grid-template-columns:1fr}.controls button{min-width:75px;padding:10px 8px}.hero{padding-top:12px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">MUVI <span>COUPLES</span> ♡</div><div class="tag">Watch together. Feel closer.</div></div><span class="pill">BETA · FREE</span></header>
+<header><div><div class="logo">MUVI <span>COUPLES</span> ♡</div><div class="sub">WATCH TOGETHER · FEEL CLOSER</div></div><div class="topright"><span class="chip">FREE BETA</span><button class="secondary" id="settingsOpen">⚙ Setup</button></div></header>
 <main>
-<section class="hero"><div class="eyebrow">YOUR PRIVATE LITTLE WORLD</div><h1>Closer, even miles apart.</h1><p>Share a song, press play together, and make every moment feel a little closer.</p></section>
-<div class="layout">
+<section class="hero"><div class="eyebrow">YOUR PRIVATE LITTLE WORLD</div><h1>Two hearts. One screen.</h1><p>Watch YouTube videos and songs together, talk face-to-face, and share little moments — wherever you are.</p></section>
+<div class="grid">
 <section class="card">
-  <div class="roombar">
-    <input id="roomCode" class="field" placeholder="Enter room code" maxlength="20" aria-label="Room code">
-    <button id="joinBtn">Join room</button><button id="createBtn" class="secondary">Create room</button>
-  </div>
-  <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h2 style="margin:0">Our watch room</h2><div class="muted" id="roomStatus">Create a room or join with a code.</div></div><button id="copyBtn" class="secondary" disabled>Copy invite</button></div>
-  <div id="player" class="video">Your shared video will appear here</div>
-  <div class="section row"><input id="youtubeUrl" class="field" placeholder="Paste a YouTube link"><button id="loadVideo">Load video</button></div>
-  <div class="controls"><button id="playBtn" disabled>▶ Play</button><button id="pauseBtn" class="secondary" disabled>Ⅱ Pause</button><button id="syncBtn" class="secondary" disabled>↻ Sync</button></div>
-  <div class="note">Paste a public YouTube video link. Playback sync works for both people when the room is connected. Some videos may block embedding.</div>
-  <div class="video-grid">
-    <div class="cam"><video id="localVideo" autoplay playsinline muted></video><label>You</label></div>
-    <div class="cam"><video id="remoteVideo" autoplay playsinline></video><label>Partner</label></div>
-  </div>
-  <div class="controls"><button id="cameraBtn" class="secondary">📹 Start camera</button><button id="micBtn" class="secondary">🎙 Start mic</button><button id="hangupBtn" class="secondary">End call</button></div>
-  <div class="status" id="callStatus">Camera and microphone are off.</div>
+ <div class="roomtools">
+  <input id="roomCode" class="field" placeholder="Enter room code (e.g. LOVE24)" maxlength="24">
+  <button id="createRoom">＋ Create room</button><button class="secondary" id="joinRoom">Join room</button><button class="ghost" id="demoRoom">Demo room</button>
+ </div>
+ <div class="roommeta"><div><h2 style="margin:0">♡ Our watch room</h2><div class="roomstate" id="roomStatus">Not connected · Create or join a room</div></div><div class="row"><span class="pill" id="roomMode">NO ROOM</span><button class="secondary" id="inviteBtn" disabled>Copy invite</button></div></div>
+ <div id="player" class="player"><div class="placeholder"><div class="heart">♡</div><b>Your shared screen starts here</b><div class="tiny">Create a room, then paste a YouTube link below.</div></div></div>
+ <div class="urlrow"><input id="youtubeUrl" class="field" placeholder="Paste YouTube video / song URL"><button id="loadVideo">Load video</button></div>
+ <div class="controls"><button id="playBtn" disabled>▶ Play</button><button class="secondary" id="pauseBtn" disabled>Ⅱ Pause</button><button class="secondary" id="syncBtn" disabled>↻ Sync now</button></div>
+ <div class="tiny" style="margin-top:8px">Only videos that allow YouTube embedding can play here. Ads, regional restrictions and network delay may affect sync.</div>
+ <div class="videos">
+  <div class="cam"><video id="localVideo" autoplay playsinline muted></video><label>You</label><span id="localPlaceholder">Camera off</span></div>
+  <div class="cam"><video id="remoteVideo" autoplay playsinline></video><label>Partner</label><span id="remotePlaceholder">Waiting for partner</span></div>
+ </div>
+ <div class="controls"><button class="secondary" id="cameraBtn">📹 Start camera</button><button class="secondary" id="micBtn">🎙 Start microphone</button><button class="secondary" id="endCallBtn">End call</button></div>
+ <div id="callStatus" class="status">Camera and microphone are off. Join a room first.</div>
+ <div id="roomNotice" class="notice">Tip: Create a room and share its invite link with your partner. For real two-device rooms, configure Firebase in Setup.</div>
 </section>
 <aside>
-  <section class="card">
-    <h2>💌 Couple chat</h2><div class="muted" id="chatStatus">Join a room to start chatting.</div>
-    <div class="chatlog" id="chatLog"><div class="muted">Your little conversations will appear here.</div></div>
-    <div class="row"><input id="chatInput" class="field" placeholder="Send a sweet message…" maxlength="500"><button id="sendBtn" disabled>Send</button></div>
-  </section>
-  <section class="card premium section">
-    <span class="pill">COMING SOON</span><h2 style="margin-top:10px">✨ MUVI Premium</h2>
-    <p class="muted">A little more magic, when you're ready.</p>
-    <ul class="muted" style="padding-left:19px"><li>Custom room themes</li><li>Couple watch history</li><li>More room controls</li><li>Animated reactions and gifts</li></ul>
-    <button class="secondary" disabled>Premium plans coming soon</button>
-  </section>
-  <section class="card section"><h3>How to start</h3><ol class="muted" style="padding-left:19px"><li>Create a room and copy the invite link.</li><li>Send it to your partner.</li><li>Both join, allow camera/mic if wanted.</li><li>Paste a YouTube link and enjoy!</li></ol></section>
+ <section class="card">
+  <h2>💌 Little chat</h2><div class="tiny" id="chatStatus">Join a room to chat with your partner.</div>
+  <div class="chatlog" id="chatLog"><div class="tiny">Your sweet messages will appear here.</div></div>
+  <div class="chatinput"><input id="chatText" class="field" maxlength="500" placeholder="Type a message…"><button id="sendChat" disabled>Send</button></div>
+  <div class="tiny" style="margin-top:8px">Please be kind. Never share private information with people you don't know.</div>
+ </section>
+ <section class="card premium section"><span class="pill">PREMIUM · COMING SOON</span><h2 style="margin-top:10px">✨ Make it yours</h2><p class="muted">The essentials stay free. Premium extras can arrive later.</p><ul class="featurelist"><li>Custom couple themes</li><li>Shared watch history</li><li>Animated reactions</li><li>Private room customization</li><li>Longer room history</li></ul><button class="secondary" disabled>Premium coming soon</button></section>
+ <section class="card section"><h3>How it works</h3><ol class="featurelist"><li>Create a room code.</li><li>Send the invite link to your partner.</li><li>Both join the same room.</li><li>Paste a YouTube link and press play.</li><li>Allow camera and mic when prompted.</li></ol></section>
+ <section class="card section"><h3>Connection checklist</h3><div class="tiny" id="checkFirebase">● Firebase: not configured</div><div class="tiny" id="checkSecure">● Secure connection: checking…</div><div class="tiny" id="checkMedia">● Camera/mic: permission needed</div></section>
 </aside>
 </div>
-<footer>MUVI COUPLES · Made for moments that matter ♡<br>Use only videos you have the right to watch and share.</footer>
-</main><div id="toast" class="toast"></div>
+<footer>MUVI COUPLES · Made for moments that matter ♡<br>Respect copyright and only share content you are allowed to watch.</footer>
+</main>
+<div class="modalback" id="settingsModal"><div class="modal"><div class="row between"><h2>⚙ Connect your backend</h2><button class="ghost" id="settingsClose">✕</button></div>
+<p class="tiny">Firebase is required for room codes, chat, playback sync and call signaling to work between different devices. Paste your Firebase Web App config below. It is stored only in this browser.</p>
+<label>API Key</label><input class="field" id="cfgApi" placeholder="AIza...">
+<label>Auth Domain</label><input class="field" id="cfgAuth" placeholder="your-project.firebaseapp.com">
+<label>Realtime Database URL</label><input class="field" id="cfgDb" placeholder="https://your-project-default-rtdb.firebaseio.com">
+<label>Project ID</label><input class="field" id="cfgProject" placeholder="your-project-id">
+<label>App ID</label><input class="field" id="cfgApp" placeholder="1:...:web:...">
+<div class="row" style="margin-top:16px"><button id="saveConfig">Save Firebase config</button><button class="secondary" id="clearConfig">Clear</button></div>
+<div class="notice">Do not use open database rules in production. Enable Firebase Authentication and secure room membership before public launch. See README.md for setup steps.</div>
+</div></div>
+<div class="toast" id="toast"></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// 1) Add your Firebase project's web config here. See README.md.
-const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  appId: "PASTE_APP_ID"
-};
-let db=null, room=null, roomRef=null, player=null, playerReady=false, applyingRemote=false;
-let localStream=null, pc=null, peerId=Math.random().toString(36).slice(2), seenChat=0, syncTimer=null;
+'use strict';
 const $=id=>document.getElementById(id);
-function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
-function setStatus(s){$('roomStatus').textContent=s}
-function firebaseReady(){return firebaseConfig.apiKey!=="PASTE_API_KEY" && firebaseConfig.databaseURL.includes("firebaseio.com")}
-function initFirebase(){if(!firebaseReady()){toast("Add Firebase settings first — see README");return false}if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();return true}
-function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function videoId(url){try{let u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()}catch(e){}return null}
+const state={db:null,room:null,ref:null,player:null,playerReady:false,peer:null,stream:null,peerId:crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2),isDemo:false,applyingRemote:false,chatListener:null,playbackListener:null,signalListeners:[],candidateListener:null};
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2800)}
+function setStatus(msg,kind=''){ $('roomStatus').textContent=msg;$('roomStatus').className='roomstate '+kind}
+function config(){try{return JSON.parse(localStorage.getItem('muviFirebaseConfig')||'null')}catch{return null}}
+function validConfig(c){return c&&c.apiKey&&c.apiKey!=='PASTE_API_KEY'&&c.databaseURL&&c.projectId&&c.appId}
+function updateChecks(){const c=config();$('checkFirebase').textContent='● Firebase: '+(validConfig(c)?'configured':'not configured');$('checkFirebase').style.color=validConfig(c)?'var(--good)':'var(--warn)';$('checkSecure').textContent='● Secure connection: '+(location.protocol==='https:'||location.hostname==='localhost'?'yes':'no — use HTTPS');$('checkMedia').textContent='● Camera/mic: '+(navigator.mediaDevices?'available after permission':'not available in this browser')}
+function openSettings(){const c=config()||{};$('cfgApi').value=c.apiKey||'';$('cfgAuth').value=c.authDomain||'';$('cfgDb').value=c.databaseURL||'';$('cfgProject').value=c.projectId||'';$('cfgApp').value=c.appId||'';$('settingsModal').style.display='flex'}
+function closeSettings(){$('settingsModal').style.display='none'}
+$('settingsOpen').onclick=openSettings;$('settingsClose').onclick=closeSettings;
+$('saveConfig').onclick=()=>{const c={apiKey:$('cfgApi').value.trim(),authDomain:$('cfgAuth').value.trim(),databaseURL:$('cfgDb').value.trim(),projectId:$('cfgProject').value.trim(),appId:$('cfgApp').value.trim()};if(!validConfig(c)){toast('Please fill all required Firebase fields correctly');return}localStorage.setItem('muviFirebaseConfig',JSON.stringify(c));try{if(firebase.apps.length)firebase.app().delete();}catch(e){}state.db=null;updateChecks();closeSettings();toast('Firebase settings saved. Create or join a room.')};
+$('clearConfig').onclick=()=>{localStorage.removeItem('muviFirebaseConfig');state.db=null;updateChecks();toast('Firebase config cleared')};
+function initBackend(){const c=config();if(!validConfig(c)){openSettings();setStatus('Firebase setup required','bad');$('roomNotice').textContent='Firebase is not configured. Open Setup, add your Firebase Web App settings, and try again. Demo mode is available below for local preview.';return false}
+try{if(!firebase.apps.length)firebase.initializeApp(c);state.db=firebase.database();return true}catch(e){setStatus('Firebase error: '+e.message,'bad');toast('Firebase initialization failed');return false}}
+function code(){return 'MC-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function cleanCode(s){return (s||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24)}
+function enableRoomControls(on){$('inviteBtn').disabled=!on;$('sendChat').disabled=!on;$('playBtn').disabled=!on;$('pauseBtn').disabled=!on;$('syncBtn').disabled=!on;$('roomMode').textContent=on?(state.isDemo?'DEMO ROOM':'LIVE ROOM'):'NO ROOM'}
+function cleanupRoomListeners(){if(state.ref){try{state.ref.off()}catch(e){}}state.signalListeners.forEach(([r,event,fn])=>{try{r.off(event,fn)}catch(e){}});state.signalListeners=[]}
+async function connectRoom(roomCode,isDemo=false){const c=cleanCode(roomCode);if(!c){toast('Enter a valid room code');return false}cleanupRoomListeners();state.room=c;state.isDemo=isDemo;$('roomCode').value=c;
+if(isDemo){state.ref=null;enableRoomControls(true);setStatus('Local demo room '+c+' · this browser only','warn');$('chatStatus').textContent='Demo chat is local to this browser.';$('roomNotice').textContent='Demo room is only a preview on this device. To connect your partner on another phone, configure Firebase in Setup.';toast('Demo room opened');return true}
+if(!state.db&&!initBackend())return false;
+state.ref=state.db.ref('muviCouplesV2/rooms/'+c);
+try{await state.ref.child('members/'+state.peerId).set({joinedAt:Date.now(),userAgent:navigator.userAgent.slice(0,80)});state.ref.child('members/'+state.peerId).onDisconnect().remove();enableRoomControls(true);setStatus('Connected to '+c,'good');$('chatStatus').textContent='Live room connected. Send a message!';$('roomNotice').className='notice good';$('roomNotice').textContent='You are connected. Share the invite link with your partner.';listenPlayback();listenChat();listenSignaling();toast('Room connected ♡');return true}catch(e){setStatus('Room error: '+e.message,'bad');toast('Could not connect. Check Firebase Database setup and rules.');enableRoomControls(false);return false}}
+$('createRoom').onclick=async()=>{if(!config()||!validConfig(config())){openSettings();toast('Set up Firebase first. You can use Demo Room for preview.');return}const c=code();$('roomCode').value=c;await connectRoom(c)};
+$('joinRoom').onclick=()=>connectRoom($('roomCode').value);\n$('demoRoom').onclick=()=>{const c='DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase();$('roomCode').value=c;connectRoom(c,true)};
+$('inviteBtn').onclick=async()=>{if(!state.room)return;const url=new URL(location.href);url.searchParams.set('room',state.room);try{await navigator.clipboard.writeText(url.toString());toast('Invite link copied ♡')}catch{prompt('Copy invite link',url.toString())}};
+function listenPlayback(){const r=state.ref.child('playback');const fn=s=>{const d=s.val();if(!d||d.by===state.peerId||!state.playerReady||state.isDemo)return;state.applyingRemote=true;if(d.videoId&&state.player.getVideoData().video_id!==d.videoId)state.player.loadVideoById(d.videoId);if(Number.isFinite(d.time))state.player.seekTo(d.time,true);if(d.state==='play')state.player.playVideo();else if(d.state==='pause')state.player.pauseVideo();setTimeout(()=>state.applyingRemote=false,900)};r.on('value',fn);state.signalListeners.push([r,'value',fn])}
+function listenChat(){const r=state.ref.child('chat').limitToLast(60);const fn=s=>renderChat(s.val());r.on('child_added',fn);state.signalListeners.push([r,'child_added',fn])}
+function renderChat(m){if(!m)return;const item=document.createElement('div');item.className='chatmsg';const name=document.createElement('strong');name.textContent=m.name||'Partner';const body=document.createElement('span');body.textContent=m.text||'';item.append(name,body);if($('chatLog').querySelector('.tiny'))$('chatLog').innerHTML='';$('chatLog').append(item);$('chatLog').scrollTop=$('chatLog').scrollHeight}
+function sendChat(){const text=$('chatText').value.trim();if(!text||!state.room)return;if(state.isDemo){renderChat({name:'You · demo',text});}else state.ref.child('chat').push({name:'You',text,at:Date.now()});$('chatText').value=''}
+$('sendChat').onclick=sendChat;$('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+function extractVideoId(input){try{const u=new URL(input);if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||null;if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const p=u.pathname.split('/').filter(Boolean);if(['embed','shorts','live'].includes(p[0]))return p[1]||null}}catch(e){}return null}
 window.onYouTubeIframeAPIReady=()=>{};
-function ensurePlayer(id){if(player){player.loadVideoById(id);return}player=new YT.Player('player',{videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{onReady:()=>{playerReady=true;enablePlayback()},onStateChange:onPlayerState}})}
-function enablePlayback(){['playBtn','pauseBtn','syncBtn'].forEach(x=>$(x).disabled=!room)}
-function onPlayerState(e){if(!room||applyingRemote||!db)return;const state=e.data===1?'play':e.data===2?'pause':e.data===0?'ended':null;if(state)roomRef.child('playback').update({state,time:player.getCurrentTime(),updatedAt:Date.now(),by:peerId})}
-function joinRoom(code){if(!initFirebase())return;room=code.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);if(!room){toast("Enter a room code");return}roomRef=db.ref('rooms/'+room);roomRef.child('members/'+peerId).set({joinedAt:Date.now()});roomRef.child('members/'+peerId).onDisconnect().remove();$('roomCode').value=room;$('copyBtn').disabled=false;$('sendBtn').disabled=false;enablePlayback();setStatus('Connected to room '+room);$('chatStatus').textContent='You are in the room. Say hello!';listenRoom();setupSignaling();toast('Room connected ♡')}
-function listenRoom(){roomRef.child('playback').on('value',snap=>{const d=snap.val();if(!d||d.by===peerId||!playerReady)return;applyingRemote=true;if(d.videoId&&player.getVideoData().video_id!==d.videoId)player.loadVideoById(d.videoId);if(typeof d.time==='number')player.seekTo(d.time,true);if(d.state==='play')player.playVideo();else if(d.state==='pause')player.pauseVideo();setTimeout(()=>applyingRemote=false,700)});
-roomRef.child('chat').limitToLast(80).on('child_added',snap=>{const m=snap.val();const p=document.createElement('p');p.className='msg';const b=document.createElement('b');b.textContent=m.name||'Partner';p.append(b,document.createTextNode(': '+m.text));$('chatLog').append(p);$('chatLog').scrollTop=$('chatLog').scrollHeight})}
-$('createBtn').onclick=()=>{const c=makeCode();$('roomCode').value=c;joinRoom(c)};
-$('joinBtn').onclick=()=>joinRoom($('roomCode').value);
-$('copyBtn').onclick=async()=>{const link=location.href.split('?')[0]+'?room='+room;try{await navigator.clipboard.writeText(link);toast('Invite link copied!')}catch(e){prompt('Copy this invite link',link)}};
-$('sendBtn').onclick=sendChat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-function sendChat(){const v=$('chatInput').value.trim();if(!v||!room)return;roomRef.child('chat').push({name:'You',text:v,at:Date.now()});$('chatInput').value=''}
-$('loadVideo').onclick=()=>{if(!room){toast('Create or join a room first');return}const id=videoId($('youtubeUrl').value.trim());if(!id){toast('Please enter a valid YouTube URL');return}if(!window.YT||!YT.Player){toast('YouTube player is still loading');return}ensurePlayer(id);roomRef.child('playback').set({videoId:id,state:'pause',time:0,updatedAt:Date.now(),by:peerId})};
-$('playBtn').onclick=()=>{if(playerReady)player.playVideo()};$('pauseBtn').onclick=()=>{if(playerReady)player.pauseVideo()};
-$('syncBtn').onclick=()=>{if(!room||!playerReady)return;roomRef.child('playback').once('value').then(s=>{const d=s.val();if(d&&d.videoId){applyingRemote=true;if(player.getVideoData().video_id!==d.videoId)player.loadVideoById(d.videoId);player.seekTo(d.time||0,true);if(d.state==='play')player.playVideo();else player.pauseVideo();setTimeout(()=>applyingRemote=false,700)}})};
-const servers={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
-async function startCamera(){if(!room){toast('Join a room first');return}try{localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('localVideo').srcObject=localStream;$('callStatus').textContent='Camera and microphone are active.';await startPeer()}catch(e){$('callStatus').textContent='Camera/mic permission unavailable: '+e.message}}
-async function startPeer(){if(pc)return;pc=new RTCPeerConnection(servers);localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.ontrack=e=>{$('remoteVideo').srcObject=e.streams[0]};pc.onicecandidate=e=>{if(e.candidate)roomRef.child('candidates/'+peerId).push(e.candidate.toJSON())};
-const offerRef=roomRef.child('signal/offer');const answerRef=roomRef.child('signal/answer');
-const offerSnap=await offerRef.once('value');if(!offerSnap.exists()){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await offerRef.set({from:peerId,sdp:{type:offer.type,sdp:offer.sdp}});answerRef.on('value',async s=>{const a=s.val();if(a&&a.from!==peerId&&pc&&!pc.currentRemoteDescription)await pc.setRemoteDescription(new RTCSessionDescription(a.sdp))})}
-else{const o=offerSnap.val();if(o.from!==peerId){await pc.setRemoteDescription(new RTCSessionDescription(o.sdp));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await answerRef.set({from:peerId,sdp:{type:ans.type,sdp:ans.sdp}})}}
-roomRef.child('candidates').on('child_added',s=>{if(s.key!==peerId&&pc&&s.val())pc.addIceCandidate(new RTCIceCandidate(s.val())).catch(()=>{})})}
-$('cameraBtn').onclick=startCamera;
-$('micBtn').onclick=async()=>{if(!localStream){await startCamera();return}localStream.getAudioTracks().forEach(t=>t.enabled=!t.enabled);$('micBtn').textContent=localStream.getAudioTracks().some(t=>t.enabled)?'🎙 Mute mic':'🎙 Unmute mic'};
-$('hangupBtn').onclick=()=>{if(pc){pc.close();pc=null}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}$('localVideo').srcObject=null;$('remoteVideo').srcObject=null;$('callStatus').textContent='Call ended.'};
-const params=new URLSearchParams(location.search);if(params.get('room'))$('roomCode').value=params.get('room').toUpperCase();
+function loadPlayer(id){$('player').innerHTML='<div id="ytPlayer" style="width:100%;height:100%"></div>';if(state.player){state.player.destroy();state.player=null}state.playerReady=false;state.player=new YT.Player('ytPlayer',{videoId:id,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{onReady:()=>{state.playerReady=true;toast('Video ready ♡')},onStateChange:playerStateChanged,onError:e=>toast('This YouTube video cannot be embedded (error '+e.data+'). Try another video.')}})}
+function playerStateChanged(e){if(!state.room||state.isDemo||state.applyingRemote||!state.ref||!state.playerReady)return;let s=e.data===1?'play':e.data===2?'pause':e.data===0?'ended':null;if(s)state.ref.child('playback').update({videoId:state.player.getVideoData().video_id,state:s,time:state.player.getCurrentTime(),at:Date.now(),by:state.peerId})}
+$('loadVideo').onclick=()=>{if(!state.room){toast('Create or join a room first');return}const id=extractVideoId($('youtubeUrl').value.trim());if(!id){toast('Paste a valid YouTube video URL');return}if(!window.YT||!YT.Player){toast('YouTube player is loading. Try again in a moment.');return}loadPlayer(id);if(!state.isDemo)state.ref.child('playback').set({videoId:id,state:'pause',time:0,at:Date.now(),by:state.peerId})};
+$('playBtn').onclick=()=>{if(state.playerReady)state.player.playVideo()};$('pauseBtn').onclick=()=>{if(state.playerReady)state.player.pauseVideo()};
+$('syncBtn').onclick=async()=>{if(!state.room||state.isDemo||!state.ref||!state.playerReady)return;const s=await state.ref.child('playback').once('value');const d=s.val();if(!d)return;state.applyingRemote=true;if(d.videoId&&state.player.getVideoData().video_id!==d.videoId)state.player.loadVideoById(d.videoId);state.player.seekTo(d.time||0,true);d.state==='play'?state.player.playVideo():state.player.pauseVideo();setTimeout(()=>state.applyingRemote=false,900)};
+/* WebRTC: two-person room signaling. Firebase rules and HTTPS are required. */
+const rtcConfig={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+async function startMedia(video=true,audio=true){if(!state.room||state.isDemo){toast('Join a live Firebase room before starting a real call');return}if(!navigator.mediaDevices?.getUserMedia){toast('Camera/mic require HTTPS and a supported browser');return}try{state.stream=await navigator.mediaDevices.getUserMedia({video,audio});$('localVideo').srcObject=state.stream;$('localPlaceholder').style.display='none';$('callStatus').textContent='Your camera/microphone are ready. Connecting to partner…';await setupPeer()}catch(e){$('callStatus').textContent='Permission/device error: '+e.message;toast('Allow camera and microphone permissions')}}
+async function setupPeer(){if(state.peer)return;const peer=new RTCPeerConnection(rtcConfig);state.peer=peer;state.stream.getTracks().forEach(t=>peer.addTrack(t,state.stream));peer.ontrack=e=>{$('remoteVideo').srcObject=e.streams[0];$('remotePlaceholder').style.display='none';$('callStatus').textContent='Video call connected ♡'};peer.onconnectionstatechange=()=>{if(['failed','disconnected'].includes(peer.connectionState))$('callStatus').textContent='Call connection unstable. Try reconnecting.'};
+peer.onicecandidate=e=>{if(e.candidate)state.ref.child('rtc/candidates/'+state.peerId).push(e.candidate.toJSON())};
+const offerRef=state.ref.child('rtc/offer'),answerRef=state.ref.child('rtc/answer');const offerSnap=await offerRef.once('value');
+if(!offerSnap.exists()){const offer=await peer.createOffer();await peer.setLocalDescription(offer);await offerRef.set({from:state.peerId,sdp:{type:offer.type,sdp:offer.sdp},at:Date.now()});const answerFn=async s=>{const a=s.val();if(a&&a.from!==state.peerId&&peer.signalingState!=='stable'&&!peer.currentRemoteDescription){try{await peer.setRemoteDescription(new RTCSessionDescription(a.sdp))}catch(e){}}};answerRef.on('value',answerFn);state.signalListeners.push([answerRef,'value',answerFn])}
+else{const offer=offerSnap.val();if(offer.from!==state.peerId){await peer.setRemoteDescription(new RTCSessionDescription(offer.sdp));const answer=await peer.createAnswer();await peer.setLocalDescription(answer);await answerRef.set({from:state.peerId,sdp:{type:answer.type,sdp:answer.sdp},at:Date.now()})}else{$('callStatus').textContent='Waiting for partner to join the call…'}}
+const candRef=state.ref.child('rtc/candidates');const candFn=s=>{if(s.key!==state.peerId&&s.val()&&peer.remoteDescription)peer.addIceCandidate(new RTCIceCandidate(s.val())).catch(()=>{})};candRef.on('child_added',candFn);state.signalListeners.push([candRef,'child_added',candFn])}
+$('cameraBtn').onclick=()=>startMedia(true,true);
+$('micBtn').onclick=async()=>{if(!state.stream){await startMedia(false,true);return}const tracks=state.stream.getAudioTracks();if(!tracks.length){toast('No microphone track available');return}tracks.forEach(t=>t.enabled=!t.enabled);$('micBtn').textContent=tracks.some(t=>t.enabled)?'🎙 Mute microphone':'🎙 Unmute microphone'};
+$('endCallBtn').onclick=()=>{if(state.peer){state.peer.close();state.peer=null}if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}$('localVideo').srcObject=null;$('remoteVideo').srcObject=null;$('localPlaceholder').style.display='block';$('remotePlaceholder').style.display='block';$('callStatus').textContent='Call ended.'};
+$('roomCode').addEventListener('keydown',e=>{if(e.key==='Enter')connectRoom($('roomCode').value)});
+updateChecks();
+const params=new URLSearchParams(location.search);if(params.get('room'))$('roomCode').value=cleanCode(params.get('room'));
 </script>
 </body></html>
